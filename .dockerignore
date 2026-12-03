@@ -1,0 +1,6 @@
+.git
+/curio
+/data
+*.db
+*.db-*
+/prompt.md

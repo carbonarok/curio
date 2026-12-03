@@ -1,0 +1,6 @@
+/curio
+/data/
+*.db
+*.db-*
+# Your own brief: keep it out of the repo (make uses it if present).
+/prompt.md

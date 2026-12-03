@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>curio · {{.Heading}}</title>
+<link rel="alternate" type="application/rss+xml" title="curio" href="{{.FeedURL}}">
+<style>
+:root {
+  --paper: #f7f3ec; --ink: #1f1c18; --muted: #6e665c; --rule: #e2dacd; --link: #1f1c18;
+  --fun: #b4560f; --fun-bg: #f6e3d2; --work: #22577a; --work-bg: #dce8f0; --wild: #6b3fa0; --wild-bg: #e9e0f4;
+  --warn: #9b2c1f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171512; --ink: #ece6dc; --muted: #9d958a; --rule: #2e2a25; --link: #ece6dc;
+    --fun: #f0a768; --fun-bg: #3a2717; --work: #8cc0e3; --work-bg: #1b2c38; --wild: #c6a6f0; --wild-bg: #2c2140;
+    --warn: #f08a7a;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0 auto; max-width: 42rem; padding: 2.5rem 1.25rem 4rem;
+  font: 17px/1.55 "Iowan Old Style", "Charter", "Bitstream Charter", Georgia, serif; }
+.sans, header p, .meta, footer { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+.mark { font-size: 1.05rem; font-weight: 700; letter-spacing: .02em; color: var(--ink); text-decoration: none; }
+header p { margin: 0; color: var(--muted); font-size: .85rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; font-weight: 600; margin: 2rem 0 1.5rem; letter-spacing: -.01em; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { display: grid; grid-template-columns: 2.25rem 1fr; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+li:first-child { border-top: 0; padding-top: 0; }
+.rank { font: 600 1.05rem/1.9 ui-sans-serif, system-ui, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta { margin: 0 0 .2rem; font-size: .78rem; color: var(--muted); letter-spacing: .01em; }
+.tag { display: inline-block; font-weight: 650; font-size: .68rem; letter-spacing: .06em; padding: .08rem .42rem; border-radius: .25rem; margin-right: .35rem; vertical-align: .05em; }
+.tag-fun { color: var(--fun); background: var(--fun-bg); }
+.tag-work { color: var(--work); background: var(--work-bg); }
+.tag-wildcard { color: var(--wild); background: var(--wild-bg); }
+h2 { font-size: 1.18rem; line-height: 1.3; font-weight: 600; margin: 0; }
+h2 a { color: var(--link); text-decoration: none; background-image: linear-gradient(var(--rule), var(--rule)); background-size: 100% 2px; background-position: 0 100%; background-repeat: no-repeat; }
+h2 a:hover, h2 a:focus-visible { background-image: linear-gradient(currentColor, currentColor); }
+h2 a:visited { color: var(--muted); }
+.why { margin: .3rem 0 0; color: var(--ink); opacity: .86; }
+.empty { color: var(--muted); }
+footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: .8rem; color: var(--muted); }
+footer p { margin: 0 0 .75rem; }
+footer a { color: var(--muted); }
+.failed { color: var(--warn); }
+nav a { margin-right: .65rem; white-space: nowrap; }
+nav a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
+@media (max-width: 30rem) { body { font-size: 16px; padding-top: 1.5rem; } h1 { font-size: 1.55rem; } li { grid-template-columns: 1.75rem 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="/">curio</a>
+  <p>Things worth reading, picked each morning.</p>
+</header>
+<main>
+  <h1>{{.Heading}}</h1>
+{{- if .Picks}}
+  <ol>
+{{- range .Picks}}
+    <li>
+      <span class="rank">{{.Rank}}</span>
+      <div>
+        <p class="meta"><span class="tag tag-{{.TagClass}}">{{.Tag}}</span>{{.Source}}{{if .Published}} · {{.Published}}{{end}}{{if .Evergreen}} · evergreen{{end}}</p>
+        <h2><a href="{{.URL}}" rel="noreferrer noopener">{{.Title}}</a></h2>
+        {{- if .Why}}
+        <p class="why">{{.Why}}</p>
+        {{- end}}
+      </div>
+    </li>
+{{- end}}
+  </ol>
+{{- else}}
+  <p class="empty">The first picks arrive after the morning's research has run.</p>
+{{- end}}
+</main>
+<footer>
+  <p{{if .Failed}} class="failed"{{end}}>{{.Status}}</p>
+{{- if .Days}}
+  <nav aria-label="Earlier days">{{range .Days}}<a href="/day/{{.Day}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}</nav>
+{{- end}}
+  <p><a href="{{.FeedURL}}">RSS feed</a> · this address includes your key, so keep it to yourself.</p>
+</footer>
+</body>
+</html>
